@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+      padding: 40px;
+    }
+    .section {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #ff5c8a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .gift {
+      display: inline-block;
+      margin: 10px;
+      padding: 15px;
+      border: 2px solid #ff5c8a;
+      border-radius: 10px;
+      cursor: pointer;
+      background: white;
+    }
+    .gift.selected {
+      background: #ff5c8a;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 1 -->
+  <div class="section active" id="page1">
+    <h1>Happy Birthday, My Love ❤️</h1>
+    <p>Hari ini spesial banget karena kamu lahir ke dunia.</p>
+    <button onclick="nextPage(2)">Next 💕</button>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section" id="page2">
+    <h2>A Little Message</h2>
+    <p>
+      Terima kasih sudah jadi bagian paling indah dalam hidup aku.
+      Semoga website kecil ini bisa bikin kamu senyum 🤍
+    </p>
+    <button onclick="nextPage(3)">Next 🎁</button>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section" id="page3">
+    <h2>Pilih 2 Kado Favoritmu 🎁</h2>
+    <p>(Maksimal 2 ya 😉)</p>
+
+    <div class="gift" onclick="toggleGift(this)">🎧 Headphones</div>
+    <div class="gift" onclick="toggleGift(this)">💄 Makeup</div>
+    <div class="gift" onclick="toggleGift(this)">👜 Bag</div>
+    <div class="gift" onclick="toggleGift(this)">🍽 Dinner Date</div>
+
+    <br>
+    <button onclick="submitGift()">Submit ❤️</button>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section" id="page4">
+    <h2>Thank You ❤️</h2>
+    <p id="result"></p>
+    <p>I love you 🤍</p>
+  </div>
+
+<script>
+  function nextPage(page) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page' + page).classList.add('active');
+  }
+
+  function toggleGift(el) {
+    const selected = document.querySelectorAll('.gift.selected');
+    if (!el.classList.contains('selected') && selected.length >= 2) {
+      alert("You can only choose 2 gifts 💕");
+      return;
+    }
+    el.classList.toggle('selected');
+  }
+
+  function submitGift() {
+    const selected = document.querySelectorAll('.gift.selected');
+    if (selected.length !== 2) {
+      alert("Please choose exactly 2 gifts ❤️");
+      return;
+    }
+
+    let result = "You chose:<br>";
+    selected.forEach(g => {
+      result += "- " + g.innerText + "<br>";
+    });
+
+    document.getElementById('result').innerHTML = result;
+    nextPage(4);
+  }
+</script>
+
+</body>
+</html>
